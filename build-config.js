@@ -15,6 +15,6 @@ if (missing.length) {
   process.exit(1);
 }
 const config = { supabaseUrl: env.SUPABASE_URL, supabaseAnonKey: env.SUPABASE_ANON_KEY, groupId: env.GROUP_ID, geoapifyApiKey: env.GEOAPIFY_API_KEY || "" };
-fs.writeFileSync(path.join(__dirname, "runtime-config.js"), "window.APP_CONFIG = " + JSON.stringify(config) + ";\n", { encoding: "utf8", mode: 0o600 });
+fs.writeFileSync(path.resolve(__dirname, process.argv[2] || ".", "runtime-config.js"), "window.APP_CONFIG = " + JSON.stringify(config) + ";\n", { encoding: "utf8", mode: 0o600 });
 console.log("Wrote runtime-config.js. It contains public, browser-restricted keys; never add a service-role key.");
 

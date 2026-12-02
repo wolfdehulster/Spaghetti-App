@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node build-config.js",
+    "build:dist": "node scripts/build-dist.mjs",
     "dev": "node serve.js",
     "test:rls": "supabase test db --local"
   },

@@ -33,12 +33,26 @@ jobs:
         run: npm ci
 
       - name: Build browser configuration
-        run: npm run build
+        run: |
+          npm run build
+          npm run build:dist
         env:
           SUPABASE_URL: https://example.supabase.co
           SUPABASE_ANON_KEY: ci-placeholder-public-anon-key
           GROUP_ID: 00000000-0000-4000-8000-000000000000
           GEOAPIFY_API_KEY: ""
+
+      - name: Reject incomplete publication directories
+        run: |
+          for file in _headers icon-192.png map.css; do
+            copy=$(mktemp -d)
+            cp -R dist/. "$copy/"
+            rm "$copy/$file"
+            if node scripts/build-dist.mjs --check "$copy" > "$copy.log" 2>&1; then
+              exit 1
+            fi
+            grep -F "Missing publication file: $file" "$copy.log"
+          done
 
       - name: Check JavaScript syntax
         run: |
