@@ -2,6 +2,8 @@
 
 A small static HTML/CSS/JavaScript PWA. Supabase Auth and Postgres provide shared group data; Leaflet remains the map. Ratings are private to signed-in members of the configured group through database RLS.
 
+
+For a production project shared with Huishouden, follow the [database boundary in AGENTS.md](AGENTS.md). The hosted migration and deployment steps below may only run through the approved central release workflow when production is shared.
 ## Local setup
 
 1. Create a Supabase project and copy `.env.example` to `.env`. Fill `SUPABASE_URL` and the browser-safe publishable/anon key. Do not put a service-role key in this file.
